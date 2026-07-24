@@ -20,7 +20,7 @@ const jetBrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://avinya.vercel.app";
+const SITE_URL = "https://avinya-studio.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

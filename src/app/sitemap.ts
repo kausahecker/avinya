@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://avinya.vercel.app";
+  const base = "https://avinya-studio.vercel.app";
   const now = new Date();
   return ["", "#services", "#work", "#pricing", "#process", "#about", "#contact"].map((path) => ({
     url: `${base}/${path}`,
