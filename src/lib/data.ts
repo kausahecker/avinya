@@ -48,8 +48,8 @@ export const SERVICES: Service[] = [
     description:
       "Designing and implementing artificial intelligence tools tailored to business needs — from chatbots and predictive analytics to custom LLM integrations and intelligent automation. Focused on helping businesses leverage AI to improve efficiency, decision-making, and customer experience.",
     deliverables: ["Custom LLM & chatbots", "Predictive analytics", "RAG & knowledge assistants", "Intelligent automation"],
-    fixedFrom: 75000,
-    monthlyFrom: 20000,
+    fixedFrom: 20000,
+    monthlyFrom: 6000,
   },
   {
     id: "seo-geo",
@@ -59,8 +59,8 @@ export const SERVICES: Service[] = [
     description:
       "Search Engine Optimization (SEO) improves visibility on traditional search engines like Google through keyword strategy, content optimization, and technical fixes. Generative Engine Optimization (GEO) is the newer discipline of optimizing content to appear in AI-generated answers (ChatGPT, Perplexity, Google AI Overviews, etc.). Together, they ensure discoverability across both classic and AI-driven search.",
     deliverables: ["Technical SEO audits", "Keyword & content strategy", "GEO / AI-answer optimization", "Local SEO (Bangalore & beyond)"],
-    fixedFrom: 25000,
-    monthlyFrom: 20000,
+    fixedFrom: 6000,
+    monthlyFrom: 5000,
   },
   {
     id: "website-building",
@@ -70,8 +70,8 @@ export const SERVICES: Service[] = [
     description:
       "End-to-end website creation — from simple landing pages to complex, multi-page sites. Covers everything from initial build to CMS setup (WordPress, Webflow, custom stacks), ensuring sites are responsive, fast, and functional.",
     deliverables: ["Landing pages & marketing sites", "CMS setup (WordPress / Webflow)", "Custom stacks & headless", "Responsive & fast by default"],
-    fixedFrom: 40000,
-    monthlyFrom: 4000,
+    fixedFrom: 8000,
+    monthlyFrom: 1200,
   },
   {
     id: "ui-ux-design",
@@ -81,8 +81,8 @@ export const SERVICES: Service[] = [
     description:
       "Designing intuitive, user-centered interfaces and experiences for websites, apps, and digital products. Includes wireframing, prototyping, user research, and visual design to ensure products are both usable and aesthetically compelling.",
     deliverables: ["User research & wireframes", "Interactive prototypes", "Design systems", "Visual & interaction design"],
-    fixedFrom: 35000,
-    monthlyFrom: 15000,
+    fixedFrom: 8000,
+    monthlyFrom: 4000,
   },
   {
     id: "dev-ops",
@@ -92,8 +92,8 @@ export const SERVICES: Service[] = [
     description:
       "Streamlining the software development lifecycle through CI/CD pipelines, infrastructure automation, cloud deployment, and monitoring. Bridges development and operations to enable faster, more reliable releases and system stability.",
     deliverables: ["CI/CD pipelines", "Infrastructure as code", "Cloud deployment", "Monitoring & alerting"],
-    fixedFrom: 50000,
-    monthlyFrom: 18000,
+    fixedFrom: 12000,
+    monthlyFrom: 5000,
   },
   {
     id: "it-consultancy",
@@ -103,8 +103,8 @@ export const SERVICES: Service[] = [
     description:
       "Strategic advisory services helping businesses make informed decisions about technology infrastructure, software selection, digital transformation, and IT roadmaps. Focused on aligning tech investments with business goals.",
     deliverables: ["Tech stack & tooling advice", "Digital transformation", "IT roadmaps", "Vendor & software selection"],
-    fixedFrom: 30000,
-    monthlyFrom: 15000,
+    fixedFrom: 6000,
+    monthlyFrom: 4000,
   },
   {
     id: "automation",
@@ -114,8 +114,8 @@ export const SERVICES: Service[] = [
     description:
       "Building workflows and systems that eliminate repetitive manual tasks — using tools like Zapier, Make, or custom scripts — to save time, reduce errors, and increase operational efficiency across business processes.",
     deliverables: ["Zapier / Make workflows", "Custom automation scripts", "Data & ops pipelines", "Integrations across tools"],
-    fixedFrom: 20000,
-    monthlyFrom: 6000,
+    fixedFrom: 5000,
+    monthlyFrom: 2000,
   },
   {
     id: "product-engineering",
@@ -125,8 +125,8 @@ export const SERVICES: Service[] = [
     description:
       "Full-cycle technical development of digital products, from architecture and backend systems to frontend implementation. Focused on building scalable, maintainable products rather than one-off features — often overlapping with software development but with a stronger product/roadmap lens.",
     deliverables: ["Architecture & system design", "Backend & frontend build", "Scalable, maintainable code", "Product roadmap partnership"],
-    fixedFrom: 120000,
-    monthlyFrom: 30000,
+    fixedFrom: 35000,
+    monthlyFrom: 10000,
   },
   {
     id: "software-development",
@@ -136,8 +136,8 @@ export const SERVICES: Service[] = [
     description:
       "Custom software builds tailored to specific business requirements — web applications, mobile apps, internal tools, or SaaS platforms. Covers the full development process: requirements gathering, coding, testing, and deployment.",
     deliverables: ["Web & mobile apps", "Internal tools", "SaaS platforms", "Testing & deployment"],
-    fixedFrom: 80000,
-    monthlyFrom: 15000,
+    fixedFrom: 20000,
+    monthlyFrom: 5000,
   },
 ];
 

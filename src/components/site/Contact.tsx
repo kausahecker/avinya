@@ -30,7 +30,7 @@ export function Contact() {
     <section id="contact" className="relative scroll-mt-24 px-5 py-24 sm:py-32">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[24rem] max-w-4xl rounded-full bg-teal/10 blur-[120px]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[22rem] max-w-3xl rounded-full bg-emerald/[0.05] blur-[130px]"
       />
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:gap-16">
         <Reveal>

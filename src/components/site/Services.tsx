@@ -59,7 +59,7 @@ export function Services() {
               className="card-glow group relative flex flex-col rounded-2xl glass p-6 transition-colors hover:bg-card-strong"
             >
               <div className="mb-5 flex items-center justify-between">
-                <span className="flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-emerald/20 to-cyan/10 text-emerald ring-1 ring-inset ring-border-strong">
+                <span className="flex size-12 items-center justify-center rounded-xl bg-emerald/10 text-emerald ring-1 ring-inset ring-border">
                   <Icon className="size-6" strokeWidth={1.6} />
                 </span>
                 <ArrowUpRight className="size-5 text-muted-2 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal" />

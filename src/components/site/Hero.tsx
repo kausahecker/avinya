@@ -14,22 +14,20 @@ const easeOut = [0.21, 0.5, 0.32, 1] as const;
 export function Hero() {
   return (
     <section id="top" className="relative min-h-[100svh] overflow-hidden">
-      {/* Aurora background */}
+      {/* Minimal background: fine grid + one very soft emerald wash */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 grid-bg radial-fade" />
-        <div className="animate-aurora absolute -top-40 left-1/4 size-[45rem] rounded-full bg-emerald/20 blur-[130px]" />
-        <div className="animate-aurora absolute -right-40 top-20 size-[40rem] rounded-full bg-cyan/15 blur-[130px] [animation-delay:-8s]" />
-        <div className="animate-aurora absolute bottom-0 left-0 size-[38rem] rounded-full bg-teal/15 blur-[130px] [animation-delay:-16s]" />
+        <div className="absolute inset-0 grid-bg radial-fade opacity-70" />
+        <div className="absolute left-1/2 top-1/2 size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald/[0.05] blur-[120px]" />
       </div>
 
-      {/* 3D scene layer */}
-      <div className="absolute inset-0 -z-[5] opacity-90">
+      {/* 3D scene layer — refined shapes scattered around the headline */}
+      <div className="absolute inset-0 -z-[5]">
         <HeroScene />
       </div>
-      {/* readability veil behind text */}
+      {/* subtle vignette so the headline stays crisp over the shapes */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-[4] bg-[radial-gradient(ellipse_60%_50%_at_50%_45%,rgba(4,7,10,0.72),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 -z-[4] bg-[radial-gradient(ellipse_48%_42%_at_50%_45%,rgba(5,6,5,0.55),transparent_72%)]"
       />
 
       <div className="mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center px-5 pt-28 pb-16 text-center">
@@ -77,7 +75,7 @@ export function Hero() {
         >
           <a
             href="#contact"
-            className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-[0_10px_40px_-12px_rgba(52,211,153,0.6)] transition-transform hover:scale-[1.03]"
+            className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground transition-transform hover:scale-[1.02]"
           >
             Start a project
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />

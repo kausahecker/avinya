@@ -46,7 +46,7 @@ export function About() {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               className="card-glow flex flex-col rounded-2xl glass p-6"
             >
-              <span className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald to-cyan font-display text-xl font-bold text-accent-foreground">
+              <span className="flex size-14 items-center justify-center rounded-2xl bg-emerald-deep font-display text-xl font-bold text-accent-foreground">
                 {f.initials}
               </span>
               <h3 className="mt-4 font-display text-xl font-semibold text-foreground">{f.name}</h3>

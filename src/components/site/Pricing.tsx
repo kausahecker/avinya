@@ -10,7 +10,7 @@ export function Pricing() {
     <section id="pricing" className="relative scroll-mt-24 px-5 py-24 sm:py-32">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-1/4 -z-10 mx-auto h-[30rem] max-w-4xl rounded-full bg-emerald/10 blur-[120px]"
+        className="pointer-events-none absolute inset-x-0 top-1/4 -z-10 mx-auto h-[26rem] max-w-3xl rounded-full bg-emerald/[0.05] blur-[130px]"
       />
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto mb-14 max-w-2xl text-center">
@@ -91,7 +91,7 @@ export function Pricing() {
         </Reveal>
 
         {/* Flexible note + CTA */}
-        <Reveal className="mt-8 flex flex-col items-center justify-between gap-6 rounded-2xl border border-border-strong bg-gradient-to-br from-emerald/10 to-cyan/5 p-8 text-center sm:flex-row sm:text-left">
+        <Reveal className="mt-8 flex flex-col items-center justify-between gap-6 rounded-2xl border border-border-strong bg-card p-8 text-center sm:flex-row sm:text-left">
           <div>
             <div className="flex items-center justify-center gap-2 sm:justify-start">
               {["Flexible", "Custom quotes", "Startup-friendly"].map((t) => (
