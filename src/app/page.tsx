@@ -1,25 +1,23 @@
-import { Nav } from "@/components/site/Nav";
+import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
+import { Intro } from "@/components/site/Intro";
 import { Services } from "@/components/site/Services";
-import { Work } from "@/components/site/Work";
-import { Pricing } from "@/components/site/Pricing";
-import { Process } from "@/components/site/Process";
-import { About } from "@/components/site/About";
-import { Contact } from "@/components/site/Contact";
+import { GeoDeepDive } from "@/components/site/GeoDeepDive";
+import { WhyAvinya } from "@/components/site/WhyAvinya";
+import { Consultation } from "@/components/site/Consultation";
 import { Footer } from "@/components/site/Footer";
 
 export default function Home() {
   return (
     <>
-      <Nav />
+      <Navbar />
       <main>
         <Hero />
+        <Intro />
         <Services />
-        <Work />
-        <Pricing />
-        <Process />
-        <About />
-        <Contact />
+        <GeoDeepDive />
+        <WhyAvinya />
+        <Consultation />
       </main>
       <Footer />
     </>
