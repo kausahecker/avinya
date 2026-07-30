@@ -77,7 +77,7 @@ export function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
-              className="group relative rounded-2xl border border-white/50 bg-white/25 p-6 backdrop-blur-md transition-colors hover:bg-white/40"
+              className="group glass-card p-6"
             >
               <div className="flex items-start justify-between">
                 <span className="flex size-10 items-center justify-center rounded-xl bg-amber/15 text-amber ring-1 ring-inset ring-amber/25">

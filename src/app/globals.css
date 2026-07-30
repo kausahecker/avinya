@@ -144,6 +144,27 @@ body {
   background: rgba(0, 0, 0, 0.02);
 }
 
+/* frosted glass card */
+.glass-card {
+  position: relative;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.14) 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 10px 34px -14px rgba(28, 38, 66, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.glass-card:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.22) 100%);
+  box-shadow:
+    0 18px 44px -14px rgba(28, 38, 66, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: translateY(-3px);
+}
+
 /* indigo primary CTA (matches Figma) */
 .btn-primary {
   display: inline-flex;
