@@ -14,7 +14,7 @@ const HERO_BG = "";
 
 export function Hero() {
   return (
-    <section id="top" className="relative isolate flex min-h-[92vh] items-center overflow-hidden bg-dark">
+    <section id="top" className="relative isolate flex min-h-[620px] items-center overflow-hidden bg-dark">
       {/* Background image slot (empty for now) + placeholder gradient */}
       <div aria-hidden className="absolute inset-0 -z-20">
         {HERO_BG ? (
@@ -51,9 +51,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="flex items-center gap-2 font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] text-accent"
+            className="flex items-center gap-2 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-accent"
           >
-            <span className="text-[0.6rem]">◆</span>
+            <span className="text-[0.55rem]">◆</span>
             Bangalore&apos;s Premier Tech &amp; AI Architects
           </motion.div>
 
@@ -61,9 +61,11 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.06, ease }}
-            className="mt-6 font-display text-[clamp(2.6rem,6vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white"
+            className="mt-5 max-w-[54rem] font-display text-[clamp(2.2rem,4.7vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.02em] text-white"
           >
-            Technology That Moves Your Business Forward
+            Technology That Moves{" "}
+            <br className="hidden md:block" />
+            Your Business Forward
           </motion.h1>
 
           <motion.p

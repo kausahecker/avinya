@@ -5,19 +5,20 @@
 --------------------------------------------------------------------------- */
 
 :root {
-  --paper: #e9e7e1;        /* warm base background */
-  --paper-2: #f2f0ea;      /* lighter panel */
-  --card: #fbfaf7;         /* near-white card */
-  --ink: #16150f;          /* near-black text */
-  --ink-soft: #57564d;     /* muted text */
-  --ink-faint: #8a897e;    /* faint text */
-  --line: #d6d3ca;         /* hairline borders */
-  --line-strong: #c3bfb3;
+  --paper: #e6e7ea;        /* cool light base background */
+  --paper-2: #eef0f3;      /* lighter panel */
+  --card: #fbfbfc;         /* near-white card */
+  --ink: #14161c;          /* cool near-black text */
+  --ink-soft: #565a63;     /* muted text */
+  --ink-faint: #878b93;    /* faint text */
+  --line: #d3d5db;         /* hairline borders */
+  --line-strong: #c0c3cb;
 
-  --accent: #4f46e5;       /* indigo — used sparingly */
+  --accent: #4f46e5;       /* indigo — primary accent / CTAs / highlights */
   --accent-ink: #4338ca;
-  --dark: #100f0c;         /* dark panels / buttons */
-  --dark-2: #1a1a15;
+  --amber: #bd863c;        /* gold — section labels & secondary highlights */
+  --dark: #0e0f12;         /* dark panels / buttons */
+  --dark-2: #16181d;
 
   --on-dark: #f3f2ee;
   --on-dark-soft: #a5a49b;
@@ -34,6 +35,7 @@
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-amber: var(--amber);
   --color-dark: var(--dark);
   --color-dark-2: var(--dark-2);
   --color-on-dark: var(--on-dark);
@@ -84,27 +86,27 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--amber);
 }
 .label::before {
   content: "";
   width: 1.5rem;
   height: 1px;
-  background: var(--accent);
+  background: var(--amber);
 }
 
 .label-plain {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--amber);
 }
 
 /* black pill button with arrow */

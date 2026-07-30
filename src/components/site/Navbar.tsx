@@ -49,7 +49,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <a href="#consultation" className="btn-primary hidden sm:inline-flex">
+          <a href="#consultation" className="btn-dark hidden sm:inline-flex">
             Book a Consultation
             <ArrowUpRight className="size-4" />
           </a>
@@ -83,7 +83,7 @@ export function Navbar() {
                   {l.label}
                 </a>
               ))}
-              <a href="#consultation" onClick={() => setOpen(false)} className="btn-primary mt-2 justify-center">
+              <a href="#consultation" onClick={() => setOpen(false)} className="btn-dark mt-2 justify-center">
                 Book a Consultation
                 <ArrowUpRight className="size-4" />
               </a>

@@ -32,7 +32,7 @@ export function WhyAvinya() {
     <section id="why" className="scroll-mt-20 border-t border-line bg-paper-2">
       <div className="mx-auto max-w-[1200px] px-6 py-20 sm:py-28 lg:px-10">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="label-plain text-accent-ink">Partner Philosophy</span>
+          <span className="label-plain">Partner Philosophy</span>
           <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
             Why Ambitious Teams Work With Us
           </h2>
