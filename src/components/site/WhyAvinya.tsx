@@ -60,7 +60,7 @@ export function WhyAvinya() {
         </div>
 
         <Reveal delay={0.1} className="mt-12 flex justify-center">
-          <a href="#consultation" className="btn-dark">
+          <a href="#consultation" className="btn-primary">
             Start a Project
             <ArrowUpRight className="size-4" />
           </a>

@@ -96,7 +96,7 @@ export function Consultation() {
                 </div>
               </label>
 
-              <button type="submit" className="btn-dark mt-7 w-full justify-center">
+              <button type="submit" className="btn-primary mt-7 w-full justify-center">
                 Submit Request
                 <ArrowUpRight className="size-4" />
               </button>

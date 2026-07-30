@@ -27,8 +27,8 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-        scrolled ? "border-b border-line bg-paper/85 backdrop-blur-md" : "border-b border-transparent"
+        "fixed inset-x-0 top-0 z-50 border-b bg-paper transition-colors duration-300",
+        scrolled ? "border-line shadow-[0_1px_20px_-12px_rgba(0,0,0,0.3)]" : "border-line/70"
       )}
     >
       <nav className="mx-auto flex h-20 max-w-[1200px] items-center justify-between px-6 lg:px-10">
@@ -49,7 +49,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <a href="#consultation" className="btn-dark hidden sm:inline-flex">
+          <a href="#consultation" className="btn-primary hidden sm:inline-flex">
             Book a Consultation
             <ArrowUpRight className="size-4" />
           </a>
@@ -83,7 +83,7 @@ export function Navbar() {
                   {l.label}
                 </a>
               ))}
-              <a href="#consultation" onClick={() => setOpen(false)} className="btn-dark mt-2 justify-center">
+              <a href="#consultation" onClick={() => setOpen(false)} className="btn-primary mt-2 justify-center">
                 Book a Consultation
                 <ArrowUpRight className="size-4" />
               </a>
