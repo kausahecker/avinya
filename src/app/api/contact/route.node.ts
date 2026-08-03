@@ -6,10 +6,10 @@ import { Resend } from "resend";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// TEMP: Resend's free/unverified tier only delivers to the account's own
-// signup email. Once a domain is verified at resend.com/domains, switch this
-// back to "avinya.solutions.blr@gmail.com" (and set FROM to that domain).
-const TO = "kaushikpr23@gmail.com";
+// Delivers to the Avinya inbox. On the unverified Resend tier this works
+// because it's the account's own signup email; verify a domain to also send
+// FROM an avinya address (currently FROM is Resend's shared sender).
+const TO = "avinya.solutions.blr@gmail.com";
 // Until a domain is verified in Resend, mail must originate from their shared
 // sender. Reply-to carries the visitor's address so a plain "Reply" reaches them.
 const FROM = "Avinya Website <onboarding@resend.dev>";
