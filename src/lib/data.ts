@@ -254,9 +254,10 @@ export const PROJECTS: Project[] = [
     kind: "internal",
     category: "AI Solutions",
     year: "2026",
+    shot: "/work/bestiary.webp",
     tags: ["LLM", "Desktop app", "RAG", "Python"],
     summary:
-      "A local-first desktop assistant that runs against multiple LLM providers — ask questions over your own documents without shipping them to a third-party service.",
+      "A local-first desktop assistant that answers from your own documents — drop files into a project, ask in plain language, and get grounded answers without shipping anything to a third-party service.",
   },
   {
     id: "painhub",
@@ -265,11 +266,13 @@ export const PROJECTS: Project[] = [
     kind: "internal",
     category: "Product Engineering",
     year: "2026",
-    tags: ["Web app", "Content", "Admin"],
+    shot: "/work/painhub.webp",
+    tags: ["Next.js", "Postgres", "Civic tech", "Community"],
     summary:
-      "A content platform with a paired admin surface — authoring, promotion and publishing handled in one place.",
+      "A civic platform where people report the problems around them — potholes, power cuts, fuel quality — and back each other's reports, with state-level heat maps, debates and trending issues across India.",
   },
 ];
+
 export function formatINR(value: number): string {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",

@@ -73,13 +73,17 @@ export function Services() {
           {OFFERINGS.map((o, i) => (
             <motion.article
               key={o.name}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
-              className="glass-card p-6"
+              transition={{
+                duration: 0.55,
+                delay: (i % 3) * 0.07,
+                ease: [0.21, 0.5, 0.32, 1],
+              }}
+              className="glass-card group p-6"
             >
-              <span className="flex size-10 items-center justify-center rounded-xl bg-amber/15 text-amber ring-1 ring-inset ring-amber/25">
+              <span className="flex size-10 items-center justify-center rounded-xl bg-amber/15 text-amber ring-1 ring-inset ring-amber/25 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                 <o.icon className="size-5" strokeWidth={1.7} />
               </span>
 

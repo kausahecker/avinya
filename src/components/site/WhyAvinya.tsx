@@ -42,13 +42,18 @@ export function WhyAvinya() {
           {CARDS.map((c, i) => (
             <motion.div
               key={c.title}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.45, delay: (i % 2) * 0.08 }}
-              className="flex gap-5 rounded-2xl border border-line bg-card p-7"
+              transition={{
+                duration: 0.55,
+                delay: (i % 2) * 0.08,
+                ease: [0.21, 0.5, 0.32, 1],
+              }}
+              whileHover={{ y: -4, transition: { duration: 0.25 } }}
+              className="group flex gap-5 rounded-2xl border border-line bg-card p-7 transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-[0_22px_50px_-28px_rgba(28,38,66,0.45)]"
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent transition-transform duration-300 group-hover:scale-110">
                 <c.icon className="size-5" strokeWidth={1.7} />
               </span>
               <div>

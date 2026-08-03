@@ -23,14 +23,20 @@ function Shot({ project }: { project: Project }) {
 
   return (
     <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-paper">
-      <Image
-        src={project.shot!}
-        alt={`${project.label} — project preview`}
-        fill
-        sizes="(min-width: 768px) 50vw, 100vw"
-        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-        onError={() => setFailed(true)}
-      />
+      {/* Zoom lives on this wrapper: next/image with `fill` manages the img's
+          own inline styles, so scaling it directly gets overridden. */}
+      <div className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:scale-[1.08] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+        <Image
+          src={project.shot!}
+          alt={`${project.label} — project preview`}
+          fill
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-cover object-top"
+          onError={() => setFailed(true)}
+        />
+      </div>
+      {/* subtle wash that lifts on hover, so the zoom reads as intentional */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/12 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
     </div>
   );
 }
@@ -54,17 +60,22 @@ export function Work() {
             return (
               <motion.article
                 key={p.id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.45, delay: (i % 2) * 0.08 }}
+                transition={{
+                  duration: 0.55,
+                  delay: (i % 2) * 0.08,
+                  ease: [0.21, 0.5, 0.32, 1],
+                }}
+                whileHover={{ y: -4, transition: { duration: 0.25 } }}
                 className={wide ? "md:col-span-2" : undefined}
               >
                 <Wrapper
                   {...(p.url
                     ? { href: p.url, target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className="group flex h-full flex-col rounded-2xl border border-line bg-card p-5 transition-colors hover:border-accent/30 sm:p-6"
+                  className="group flex h-full flex-col rounded-2xl border border-line bg-card p-5 transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-[0_22px_50px_-28px_rgba(28,38,66,0.45)] sm:p-6"
                 >
                   <Shot project={p} />
 

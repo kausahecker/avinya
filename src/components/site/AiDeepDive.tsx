@@ -1,4 +1,7 @@
+"use client";
+
 import { Check } from "lucide-react";
+import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
 
 const CHECKS = [
@@ -13,7 +16,7 @@ export function AiDeepDive() {
       <div className="mx-auto max-w-[1200px] px-6 py-20 sm:py-28 lg:px-10">
         <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_minmax(0,1fr)] lg:gap-16">
           {/* Strategy copy */}
-          <Reveal>
+          <Reveal variant="left">
             <span className="label">Applied Intelligence</span>
             <h2 className="mt-5 font-display text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-ink">
               AI that ships, not demos
@@ -25,20 +28,27 @@ export function AiDeepDive() {
               changes.
             </p>
             <ul className="mt-8 space-y-3.5">
-              {CHECKS.map((c) => (
-                <li key={c} className="flex items-center gap-3">
-                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/12 text-accent">
+              {CHECKS.map((c, i) => (
+                <motion.li
+                  key={c}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.45, delay: 0.15 + i * 0.09, ease: [0.21, 0.5, 0.32, 1] }}
+                  className="group/check flex items-center gap-3"
+                >
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/12 text-accent transition-transform duration-300 group-hover/check:scale-110">
                     <Check className="size-3.5" strokeWidth={2.5} />
                   </span>
                   <span className="text-[0.95rem] text-ink">{c}</span>
-                </li>
+                </motion.li>
               ))}
             </ul>
           </Reveal>
 
           {/* Retrieval trace card */}
-          <Reveal delay={0.1}>
-            <div className="rounded-2xl bg-dark p-6 text-on-dark shadow-[0_30px_80px_-40px_rgba(0,0,0,0.55)] sm:p-8">
+          <Reveal variant="right" delay={0.1}>
+            <div className="group rounded-2xl bg-dark p-6 text-on-dark shadow-[0_30px_80px_-40px_rgba(0,0,0,0.55)] transition-transform duration-500 hover:-translate-y-1.5 sm:p-8">
               <div className="flex items-center gap-3">
                 <span className="flex gap-1.5">
                   <span className="size-3 rounded-full bg-white/15" />
