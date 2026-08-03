@@ -10,17 +10,46 @@ const SERVICES = [
   "IT Consultancy", "Automation", "Product Engineering", "Software Development",
 ];
 
+type Status = "idle" | "sending" | "sent" | "error";
+
 export function Consultation() {
   const [service, setService] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const subject = encodeURIComponent(`Technical briefing request — ${service || "General"}`);
-    const body = encodeURIComponent(
-      `Full Name: ${f.get("name")}\nCompany: ${f.get("company")}\nEmail: ${f.get("email")}\nCore Service Needed: ${service}\n`
-    );
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    if (status === "sending") return;
+
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    setStatus("sending");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: f.get("name"),
+          company: f.get("company"),
+          email: f.get("email"),
+          service,
+        }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Something went wrong.");
+      }
+
+      setStatus("sent");
+      form.reset();
+      setService("");
+    } catch (err) {
+      setStatus("error");
+      setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
+    }
   }
 
   return (
@@ -96,11 +125,29 @@ export function Consultation() {
                 </div>
               </label>
 
-              <button type="submit" className="btn-primary mt-7 w-full justify-center">
-                Submit Request
-                <ArrowUpRight className="size-4" />
+              <button
+                type="submit"
+                disabled={status === "sending" || status === "sent"}
+                className="btn-primary mt-7 w-full justify-center disabled:cursor-not-allowed disabled:opacity-70"
+              >
+                {status === "sending" ? "Sending…" : status === "sent" ? "Request Sent" : "Submit Request"}
+                {status !== "sent" && <ArrowUpRight className="size-4" />}
               </button>
-              <p className="mt-3 text-center text-xs text-ink-faint">Opens your email app with the message pre-filled — just press send.</p>
+
+              {status === "sent" ? (
+                <p className="mt-3 text-center text-xs text-accent">
+                  Thanks — your request is on its way. We&apos;ll be in touch shortly.
+                </p>
+              ) : status === "error" ? (
+                <p className="mt-3 text-center text-xs text-red-600">
+                  {errorMsg} You can also email us at{" "}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>.
+                </p>
+              ) : (
+                <p className="mt-3 text-center text-xs text-ink-faint">
+                  Sends straight to our inbox — no email app needed.
+                </p>
+              )}
             </form>
           </Reveal>
         </div>
