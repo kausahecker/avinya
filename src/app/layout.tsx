@@ -79,7 +79,7 @@ const jsonLd = {
   areaServed: { "@type": "Place", name: "Worldwide" },
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Lavelle Road",
+    streetAddress: "Koramangala",
     addressLocality: "Bangalore",
     addressRegion: "Karnataka",
     addressCountry: "IN",

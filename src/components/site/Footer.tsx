@@ -24,7 +24,7 @@ export function Footer() {
 
         <div className="mt-6 flex flex-col justify-between gap-2 text-xs text-ink-faint sm:flex-row">
           <p>© 2026 Avinya Technology Pvt. Ltd. All rights reserved.</p>
-          <p>Engineered on Lavelle Road, Bangalore.</p>
+          <p>Engineered in Koramangala, Bangalore.</p>
         </div>
       </div>
     </footer>

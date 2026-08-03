@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
-const CONTACT_EMAIL = "hello@avinya.dev";
+const CONTACT_EMAIL = "avinya.solutions.blr@gmail.com";
 const SERVICES = [
   "AI Solutions", "SEO & GEO", "Website Development", "UI/UX Design", "DevOps",
   "IT Consultancy", "Automation", "Product Engineering", "Software Development",
@@ -34,7 +34,7 @@ export function Consultation() {
               Design Your Next Engineering Phase
             </h2>
             <p className="mt-5 max-w-md leading-relaxed text-ink-soft">
-              Schedule a 30-minute discovery briefing. Our principal architects will review your
+              Schedule a 15-minute discovery briefing. Our principal architects will review your
               legacy stack, automation roadmap, and AI implementation strategies.
             </p>
 
@@ -54,7 +54,7 @@ export function Consultation() {
               </div>
               <div>
                 <dt className="label-plain">Presence</dt>
-                <dd className="mt-2 text-ink">Lavelle Road, Bangalore, India — serving clients worldwide</dd>
+                <dd className="mt-2 text-ink">Koramangala, Bangalore, India — serving clients worldwide</dd>
               </div>
             </dl>
           </Reveal>

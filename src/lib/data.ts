@@ -2,7 +2,7 @@ export const SITE = {
   name: "Avinya",
   tagline: "New beginnings, engineered.",
   domain: "https://avinya-studio.vercel.app",
-  email: "hello@avinya.dev",
+  email: "avinya.solutions.blr@gmail.com",
   location: "Bangalore, India",
   areaServed: "Worldwide",
   description:
