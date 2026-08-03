@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 const LINKS = [
   { href: "#top", label: "Home" },
   { href: "#services", label: "Services" },
+  { href: "#work", label: "Work" },
   { href: "#why", label: "Why Avinya" },
   { href: "#geo", label: "GEO Deep-Dive" },
 ];
