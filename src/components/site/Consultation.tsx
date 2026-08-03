@@ -100,7 +100,7 @@ export function Consultation() {
                 Submit Request
                 <ArrowUpRight className="size-4" />
               </button>
-              <p className="mt-3 text-center text-xs text-ink-faint">Opens your email app with the details filled in.</p>
+              <p className="mt-3 text-center text-xs text-ink-faint">Opens your email app with the message pre-filled — just press send.</p>
             </form>
           </Reveal>
         </div>
