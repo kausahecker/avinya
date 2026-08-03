@@ -44,7 +44,6 @@ export function Work() {
           <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
             Recent client work
           </h2>
-          <p className="mt-5 leading-relaxed text-ink-soft">Client engagements.</p>
         </Reveal>
 
         <div className="mt-14 grid gap-4 md:grid-cols-2">
@@ -80,11 +79,6 @@ export function Work() {
                       </h3>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                      {p.kind === "internal" && (
-                        <span className="rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-accent">
-                          In-house
-                        </span>
-                      )}
                       <span className="font-mono text-xs text-ink-faint">{p.year}</span>
                     </div>
                   </div>
