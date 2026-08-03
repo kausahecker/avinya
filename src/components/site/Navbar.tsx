@@ -11,7 +11,6 @@ const LINKS = [
   { href: "#services", label: "Services" },
   { href: "#work", label: "Work" },
   { href: "#why", label: "Why Avinya" },
-  { href: "#geo", label: "GEO Deep-Dive" },
 ];
 
 export function Navbar() {

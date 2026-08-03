@@ -180,53 +180,95 @@ export type Project = {
   id: string;
   label: string;
   client: string;
+  /** Client engagement vs. our own product work. */
+  kind: "client" | "internal";
   category: string;
   year: string;
+  /** Omitted when there's no public URL to link to. */
   url?: string;
-  shot: string;
+  /**
+   * Path under /public/work. Omit until the image actually exists — the card
+   * renders a labelled placeholder instead of a broken image.
+   */
+  shot?: string;
   tags: string[];
   summary: string;
 };
 
 export const PROJECTS: Project[] = [
   {
-    id: "stratagem-scholars",
-    label: "Stratagem Scholars",
-    client: "Stratagem Scholars",
-    category: "UI/UX Design",
-    year: "2025",
-    url: "https://stratagemscholars.com",
-    shot: "/work/stratagem-scholars.png",
-    tags: ["UI/UX", "Web design", "Education"],
-    summary:
-      "End-to-end interface design for an education platform — a clear visual system and page structure built to make programmes easy to browse and enquiries easy to start.",
-  },
-  {
     id: "abc-guitar-lessons",
     label: "ABC Guitar Lessons",
     client: "ABC Guitar Lessons",
+    kind: "client",
     category: "Website Building",
     year: "2026",
     url: "https://abcguitars.netlify.app/",
-    shot: "/work/abc-guitar-lessons.png",
+    shot: "/work/abc-guitar-lessons.webp",
     tags: ["Website", "Responsive", "Music tuition"],
     summary:
       "A complete website for an independent guitar educator — course listings, instructor story and a booking flow, built fast and mobile-first.",
   },
   {
     id: "sna-bespoke",
-    label: "SnA Bespoke",
-    client: "SnA Bespoke",
+    label: "S&A Bespoke",
+    client: "S&A Bespoke",
+    kind: "client",
     category: "UI/UX Design",
     year: "2026",
     url: "https://www.snabespoke.com/",
-    shot: "/work/sna-bespoke.png",
+    shot: "/work/sna-bespoke.webp",
     tags: ["UI/UX", "E-learning", "Content"],
     summary:
       "Interface and experience design for a content and e-learning studio — structuring GEO-optimised content services and online course offerings into a clear, navigable site.",
   },
+  {
+    id: "stratagem-scholars",
+    label: "Stratagem Scholars",
+    client: "Stratagem Scholars",
+    kind: "client",
+    category: "UI/UX Design",
+    year: "2025",
+    url: "https://stratagemscholars.com",
+    tags: ["UI/UX", "Web design", "Education"],
+    summary:
+      "End-to-end interface design for an education platform — a clear visual system and page structure built to make programmes easy to browse and enquiries easy to start.",
+  },
+  {
+    id: "club-count",
+    label: "Club Count",
+    client: "In-house project",
+    kind: "internal",
+    category: "Product Engineering",
+    year: "2026",
+    shot: "/work/club-count.webp",
+    tags: ["React", "FastAPI", "Postgres", "Sports data"],
+    summary:
+      "Cross-sport metrics for players, teams, clubs and tournaments — one scoreboard spanning every league, built on a React front end with a serverless FastAPI and Postgres back end.",
+  },
+  {
+    id: "bestiary",
+    label: "Bestiary",
+    client: "In-house project",
+    kind: "internal",
+    category: "AI Solutions",
+    year: "2026",
+    tags: ["LLM", "Desktop app", "RAG", "Python"],
+    summary:
+      "A local-first desktop assistant that runs against multiple LLM providers — ask questions over your own documents without shipping them to a third-party service.",
+  },
+  {
+    id: "painhub",
+    label: "PainHub",
+    client: "In-house project",
+    kind: "internal",
+    category: "Product Engineering",
+    year: "2026",
+    tags: ["Web app", "Content", "Admin"],
+    summary:
+      "A content platform with a paired admin surface — authoring, promotion and publishing handled in one place.",
+  },
 ];
-
 export function formatINR(value: number): string {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",

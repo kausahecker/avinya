@@ -77,14 +77,11 @@ export function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
-              className="group glass-card p-6"
+              className="glass-card p-6"
             >
-              <div className="flex items-start justify-between">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-amber/15 text-amber ring-1 ring-inset ring-amber/25">
-                  <o.icon className="size-5" strokeWidth={1.7} />
-                </span>
-                <ArrowUpRight className="size-4 text-amber/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </div>
+              <span className="flex size-10 items-center justify-center rounded-xl bg-amber/15 text-amber ring-1 ring-inset ring-amber/25">
+                <o.icon className="size-5" strokeWidth={1.7} />
+              </span>
 
               <h3 className="mt-5 font-display text-lg font-semibold text-ink">{o.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{o.desc}</p>

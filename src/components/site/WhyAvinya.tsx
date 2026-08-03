@@ -1,6 +1,6 @@
 "use client";
 
-import { UserRound, Scaling, Layers, ShieldCheck, ArrowUpRight, type LucideIcon } from "lucide-react";
+import { UserRound, Scaling, Layers, ShieldCheck, type LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -58,13 +58,6 @@ export function WhyAvinya() {
             </motion.div>
           ))}
         </div>
-
-        <Reveal delay={0.1} className="mt-12 flex justify-center">
-          <a href="#consultation" className="btn-primary">
-            Start a Project
-            <ArrowUpRight className="size-4" />
-          </a>
-        </Reveal>
       </div>
     </section>
   );

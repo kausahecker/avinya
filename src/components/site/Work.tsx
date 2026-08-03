@@ -10,11 +10,12 @@ import { Reveal } from "@/components/ui/Reveal";
 function Shot({ project }: { project: Project }) {
   const [failed, setFailed] = useState(false);
 
-  if (failed) {
+  if (!project.shot || failed) {
     return (
-      <div className="flex aspect-[16/10] items-center justify-center rounded-xl border border-line bg-paper">
-        <span className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink-faint">
-          {project.label}
+      <div className="flex aspect-[16/10] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-paper">
+        <span className="font-display text-lg font-semibold text-ink-faint">{project.label}</span>
+        <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-ink-faint">
+          Preview coming soon
         </span>
       </div>
     );
@@ -23,7 +24,7 @@ function Shot({ project }: { project: Project }) {
   return (
     <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-paper">
       <Image
-        src={project.shot}
+        src={project.shot!}
         alt={`${project.label} — project preview`}
         fill
         sizes="(min-width: 768px) 50vw, 100vw"
@@ -43,10 +44,7 @@ export function Work() {
           <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
             Recent client work
           </h2>
-          <p className="mt-5 leading-relaxed text-ink-soft">
-            Design and build engagements across education, music tuition and content — scoped,
-            shipped and handed over.
-          </p>
+          <p className="mt-5 leading-relaxed text-ink-soft">Client engagements.</p>
         </Reveal>
 
         <div className="mt-14 grid gap-4 md:grid-cols-2">
@@ -81,7 +79,14 @@ export function Work() {
                         )}
                       </h3>
                     </div>
-                    <span className="shrink-0 font-mono text-xs text-ink-faint">{p.year}</span>
+                    <div className="flex shrink-0 items-center gap-2">
+                      {p.kind === "internal" && (
+                        <span className="rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-accent">
+                          In-house
+                        </span>
+                      )}
+                      <span className="font-mono text-xs text-ink-faint">{p.year}</span>
+                    </div>
                   </div>
 
                   <p className="mt-4 flex-1 text-sm leading-relaxed text-ink-soft">{p.summary}</p>
@@ -101,13 +106,6 @@ export function Work() {
             );
           })}
         </div>
-
-        <Reveal className="mt-12 text-center">
-          <a href="#consultation" className="btn-primary">
-            Start a Project
-            <ArrowUpRight className="size-4" />
-          </a>
-        </Reveal>
       </div>
     </section>
   );
