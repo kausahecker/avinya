@@ -172,241 +172,58 @@ export const PROCESS = [
 ];
 
 /* ---------------------------------------------------------------------------
-   Placeholder projects for the "Our Work" VS Code section.
-   Swap these out with real client work later — the shape is easy to edit.
+   Real client work.
+   `shot` is a file in /public/work. Web projects use a screenshot of the live
+   site; non-web projects use a supplied image.
 --------------------------------------------------------------------------- */
-export type ProjectFile = {
-  name: string;
-  lang: "typescript" | "python" | "yaml" | "markdown" | "tsx";
-  content: string;
-};
-
 export type Project = {
   id: string;
-  folder: string;
   label: string;
   client: string;
   category: string;
   year: string;
+  url?: string;
+  shot: string;
   tags: string[];
   summary: string;
-  files: ProjectFile[];
 };
 
 export const PROJECTS: Project[] = [
   {
-    id: "nova-support",
-    folder: "nova-support-ai",
-    label: "Nova Support AI",
-    client: "D2C retail brand",
-    category: "AI Solutions",
+    id: "stratagem-scholars",
+    label: "Stratagem Scholars",
+    client: "Stratagem Scholars",
+    category: "UI/UX Design",
     year: "2025",
-    tags: ["LLM", "RAG", "Next.js", "Support automation"],
+    url: "https://stratagemscholars.com",
+    shot: "/work/stratagem-scholars.png",
+    tags: ["UI/UX", "Web design", "Education"],
     summary:
-      "An AI support agent that resolves 68% of tickets automatically by answering from the brand's own docs, orders and policies — with clean human handoff.",
-    files: [
-      {
-        name: "README.md",
-        lang: "markdown",
-        content: `# Nova Support AI
-
-An always-on support agent built on a retrieval-augmented LLM.
-
-## What we built
-- Knowledge base ingestion from Zendesk, docs and order data
-- Streaming chat widget embedded on the storefront
-- Confidence-gated auto-replies with human handoff
-- Analytics on deflection rate and CSAT
-
-## Impact
-- 68% of tickets resolved with zero human touch
-- First-response time down from 4h to 6s
-- Support headcount reallocated to retention`,
-      },
-      {
-        name: "agent.ts",
-        lang: "typescript",
-        content: `import { retrieve } from "@/lib/vectorstore";
-import { llm, type Message } from "@/lib/llm";
-
-// Confidence gate — only auto-reply when we're sure.
-const HANDOFF_THRESHOLD = 0.62;
-
-export async function answer(question: string, history: Message[]) {
-  const context = await retrieve(question, { topK: 6 });
-
-  const { text, confidence } = await llm.complete({
-    system: SUPPORT_PROMPT,
-    context,
-    history,
-    question,
-  });
-
-  if (confidence < HANDOFF_THRESHOLD) {
-    return { type: "handoff", reason: "low_confidence" } as const;
-  }
-
-  return { type: "answer", text, sources: context.sources } as const;
-}`,
-      },
-    ],
+      "End-to-end interface design for an education platform — a clear visual system and page structure built to make programmes easy to browse and enquiries easy to start.",
   },
   {
-    id: "atlas-commerce",
-    folder: "atlas-commerce",
-    label: "Atlas Commerce",
-    client: "Furniture marketplace",
-    category: "Product Engineering",
-    year: "2025",
-    tags: ["Next.js", "Headless", "Payments", "Edge"],
+    id: "abc-guitar-lessons",
+    label: "ABC Guitar Lessons",
+    client: "ABC Guitar Lessons",
+    category: "Website Building",
+    year: "2026",
+    url: "https://abcguitars.netlify.app/",
+    shot: "/work/abc-guitar-lessons.png",
+    tags: ["Website", "Responsive", "Music tuition"],
     summary:
-      "A headless commerce platform rebuilt for speed — sub-second pages, edge-rendered catalog and a checkout that lifted conversion by 23%.",
-    files: [
-      {
-        name: "README.md",
-        lang: "markdown",
-        content: `# Atlas Commerce
-
-Headless storefront + custom checkout for a growing marketplace.
-
-## What we built
-- Edge-rendered catalog with 40k SKUs
-- Real-time inventory + price sync
-- One-page checkout with UPI, cards & EMI
-- Admin dashboard for merchandising
-
-## Impact
-- Largest Contentful Paint: 3.9s -> 0.8s
-- Checkout conversion +23%
-- Infra cost down 41% on the same traffic`,
-      },
-      {
-        name: "product.tsx",
-        lang: "tsx",
-        content: `import { getProduct } from "@/lib/catalog";
-import { AddToCart } from "@/components/cart";
-
-// Edge-rendered, cached per SKU — instant navigations.
-export default async function ProductPage({ params }: Props) {
-  const product = await getProduct(params.slug);
-
-  return (
-    <main className="grid gap-8 md:grid-cols-2">
-      <Gallery images={product.images} />
-      <section>
-        <h1>{product.name}</h1>
-        <Price value={product.price} emi={product.emi} />
-        <AddToCart sku={product.sku} inStock={product.stock > 0} />
-      </section>
-    </main>
-  );
-}`,
-      },
-    ],
+      "A complete website for an independent guitar educator — course listings, instructor story and a booking flow, built fast and mobile-first.",
   },
   {
-    id: "pulse-analytics",
-    folder: "pulse-analytics",
-    label: "Pulse Analytics",
-    client: "B2B SaaS",
-    category: "SEO & GEO",
-    year: "2024",
-    tags: ["SEO", "GEO", "Dashboards", "Automation"],
+    id: "sna-bespoke",
+    label: "SnA Bespoke",
+    client: "SnA Bespoke",
+    category: "UI/UX Design",
+    year: "2026",
+    url: "https://www.snabespoke.com/",
+    shot: "/work/sna-bespoke.png",
+    tags: ["UI/UX", "E-learning", "Content"],
     summary:
-      "A search-visibility platform that tracks rankings on Google and citations inside ChatGPT, Perplexity & AI Overviews — in one dashboard.",
-    files: [
-      {
-        name: "README.md",
-        lang: "markdown",
-        content: `# Pulse Analytics
-
-Track visibility across classic search AND AI answer engines.
-
-## What we built
-- Rank tracking for 2,000 keywords
-- GEO monitor: is the brand cited in ChatGPT / Perplexity?
-- Automated weekly reports to Slack
-- Content gap + opportunity scoring
-
-## Impact
-- Organic traffic +140% in 6 months
-- Cited in AI Overviews for 34 buyer queries
-- Reporting time cut from a day to zero`,
-      },
-      {
-        name: "geo_monitor.py",
-        lang: "python",
-        content: `from engines import chatgpt, perplexity, ai_overviews
-
-# Ask each answer engine and check if the brand is cited.
-async def check_citations(brand: str, queries: list[str]) -> dict:
-    results = {}
-    for query in queries:
-        answers = await gather(
-            chatgpt.ask(query),
-            perplexity.ask(query),
-            ai_overviews.ask(query),
-        )
-        results[query] = {
-            engine: brand.lower() in ans.text.lower()
-            for engine, ans in answers.items()
-        }
-    return results`,
-      },
-    ],
-  },
-  {
-    id: "forge-devops",
-    folder: "forge-devops",
-    label: "Forge Pipeline",
-    client: "Fintech scale-up",
-    category: "Dev Ops",
-    year: "2024",
-    tags: ["CI/CD", "IaC", "Kubernetes", "Monitoring"],
-    summary:
-      "Zero-downtime delivery for a fintech team — from a scary manual deploy to 30+ safe releases a week with automated rollbacks.",
-    files: [
-      {
-        name: "README.md",
-        lang: "markdown",
-        content: `# Forge Pipeline
-
-CI/CD + infrastructure automation for a regulated fintech.
-
-## What we built
-- GitHub Actions -> canary -> production pipeline
-- Terraform modules for repeatable infra
-- Automated rollback on error-rate spikes
-- Dashboards + on-call alerting
-
-## Impact
-- Deploys: 1/week (manual) -> 30+/week (automated)
-- Mean time to recovery under 5 minutes
-- Zero customer-facing downtime in 8 months`,
-      },
-      {
-        name: "deploy.yml",
-        lang: "yaml",
-        content: `name: deploy
-on:
-  push:
-    branches: [main]
-
-jobs:
-  ship:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build & test
-        run: make ci
-      - name: Canary rollout
-        run: kubectl apply -f k8s/canary.yml
-      - name: Guard error rate
-        run: ./scripts/guard.sh --threshold 0.5 --rollback
-      - name: Promote to production
-        run: kubectl apply -f k8s/prod.yml`,
-      },
-    ],
+      "Interface and experience design for a content and e-learning studio — structuring GEO-optimised content services and online course offerings into a clear, navigable site.",
   },
 ];
 
