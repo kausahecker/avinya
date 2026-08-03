@@ -241,6 +241,7 @@ export const PROJECTS: Project[] = [
     kind: "internal",
     category: "Product Engineering",
     year: "2026",
+    url: "https://club-count-app.netlify.app/",
     shot: "/work/club-count.webp",
     tags: ["React", "FastAPI", "Postgres", "Sports data"],
     summary:
