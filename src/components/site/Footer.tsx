@@ -1,7 +1,7 @@
 import { Logo } from "./Logo";
 
 const CAPABILITIES = ["AI Solutions", "SEO & GEO", "Web Development", "UI/UX Design", "DevOps"];
-const CONSULTANCY = ["Automation", "Product Engineering", "IT Advisory", "Contact Us", "Privacy Policy"];
+const CONSULTANCY = ["Automation", "Product Engineering", "IT Advisory", "Contact Us"];
 
 export function Footer() {
   return (
@@ -22,8 +22,7 @@ export function Footer() {
 
         <div className="mt-14 h-px w-full bg-line" />
 
-        <div className="mt-6 flex flex-col justify-between gap-2 text-xs text-ink-faint sm:flex-row">
-          <p>© 2026 Avinya Technology Pvt. Ltd. All rights reserved.</p>
+        <div className="mt-6 text-xs text-ink-faint">
           <p>Engineered in Koramangala, Bangalore.</p>
         </div>
       </div>

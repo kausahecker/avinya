@@ -31,21 +31,25 @@ export function Navbar() {
         scrolled ? "border-line shadow-[0_1px_20px_-12px_rgba(0,0,0,0.3)]" : "border-line/70"
       )}
     >
-      <nav className="mx-auto flex h-20 max-w-[1200px] items-center justify-between px-6 lg:px-10">
+      <nav className="relative mx-auto flex h-20 max-w-[1200px] items-center justify-between px-6 lg:px-10">
         <a href="#top" aria-label="Avinya home">
           <Logo />
         </a>
 
-        <div className="hidden items-center gap-9 md:flex">
-          {LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm text-ink-soft transition-colors hover:text-ink"
-            >
-              {l.label}
-            </a>
-          ))}
+        {/* Absolutely centred so the links sit on the page axis regardless of
+            how wide the logo and CTA are. */}
+        <div className="pointer-events-none absolute inset-x-0 hidden justify-center md:flex">
+          <div className="pointer-events-auto flex items-center gap-9">
+            {LINKS.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="text-sm text-ink-soft transition-colors hover:text-ink"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
         </div>
 
         <div className="flex items-center gap-3">
